@@ -216,7 +216,7 @@ namespace TaskMangment.Infrastructure.Services
                 a.IsActive &&
                 !a.IsClosed &&
                 !a.Task.IsDeleted &&
-                allowedStatuses.Contains(a.Task.Status) &&
+                Enumerable.Contains(allowedStatuses, a.Task.Status) &&
                 !a.Task.Comments.Any(c => c.CreatedDate >= today && c.EmployeeId == a.EmployeeId)
             );
 
